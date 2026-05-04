@@ -1,0 +1,35 @@
+中国数据接入指南（PIC / 浙江EHR）
+
+1. 准备数据
+- 先在 PhysioNet 申请并下载对应数据集（遵循其 DUA 协议）。
+- 将下载的 CSV 文件解压到本地目录，例如：
+  - E:\medical-doc-system\data\external\china\zhejiang\
+  - E:\medical-doc-system\data\external\china\pic\
+
+2. 导入浙江EHR数据
+命令：
+.\venv\Scripts\python.exe data\import_china_datasets.py --dataset zhejiang --input-dir data\external\china\zhejiang
+
+导入后输出：
+data\raw\china_zhejiang_records.json
+
+3. 导入 PIC 数据
+命令：
+.\venv\Scripts\python.exe data\import_china_datasets.py --dataset pic --input-dir data\external\china\pic
+
+导入后输出：
+data\raw\china_pic_records.json
+
+4. 限制导入条数（调试用）
+示例：
+.\venv\Scripts\python.exe data\import_china_datasets.py --dataset pic --input-dir data\external\china\pic --limit 500
+
+5. 系统如何使用导入数据
+- 导入后的 JSON 会放到 data/raw/ 目录。
+- 系统在“数据预处理与融合”中会自动读取 data/raw/*.json 并进行融合。
+- “多智能体协同生成”页面默认使用医院患者数据；你可以把重要记录录入医院患者库进行正式生成。
+
+6. 说明
+- 导入脚本做了列名兼容（中英文/大小写/下划线差异），但不同版本数据字段可能仍有差异。
+- 若某些字段未映射（例如特殊检查项），脚本会保留已有信息并尽量生成可用记录。
+- 如需针对你手上的具体字段做精确映射，可继续扩展 data/import_china_datasets.py。

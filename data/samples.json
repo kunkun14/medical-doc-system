@@ -1,0 +1,52 @@
+﻿[
+  {
+    "patient_id": "P001",
+    "name": "张三",
+    "age": 45,
+    "gender": "男",
+    "admission_date": "2024-03-10",
+    "discharge_date": "2024-03-17",
+    "diagnosis": ["2型糖尿病", "高血压"],
+    "chief_complaint": "多饮、多尿1月",
+    "symptoms": ["口渴", "疲劳", "体重下降"],
+    "vital_signs": {
+      "blood_pressure": "150/90 mmHg",
+      "heart_rate": "78 bpm",
+      "temperature": "36.5°C",
+      "respiratory_rate": "18 bpm"
+    },
+    "lab_results": {
+      "fasting_glucose": "8.5 mmol/L",
+      "HbA1c": "8.2%",
+      "total_cholesterol": "5.8 mmol/L"
+    },
+    "treatment": "胰岛素注射 + 降压药物",
+    "clinical_course": "患者入院后进行血糖监测和药物调整，病情稳定。",
+    "discharge_plan": "按医嘱继续用药，定期复查血糖。"
+  },
+  {
+    "patient_id": "P002",
+    "name": "李四",
+    "age": 62,
+    "gender": "女",
+    "admission_date": "2024-03-05",
+    "discharge_date": "2024-03-15",
+    "diagnosis": ["急性心肌梗死", "冠心病"],
+    "chief_complaint": "胸痛2小时",
+    "symptoms": ["胸闷", "呼吸困难", "出汗"],
+    "vital_signs": {
+      "blood_pressure": "140/85 mmHg",
+      "heart_rate": "92 bpm",
+      "temperature": "36.8°C",
+      "respiratory_rate": "20 bpm"
+    },
+    "lab_results": {
+      "troponin": "2.5 ng/mL",
+      "CK": "850 U/L",
+      "BNP": "450 pg/mL"
+    },
+    "treatment": "紧急冠脉介入 + 双联抗血小板治疗",
+    "clinical_course": "入院后立即进行冠脉造影和支架植入，手术成功。",
+    "discharge_plan": "长期抗血小板和他汀类药物治疗，避免劳累。"
+  }
+]

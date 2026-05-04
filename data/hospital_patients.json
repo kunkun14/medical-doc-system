@@ -1,0 +1,65 @@
+[
+  {
+    "patient_id": "H001",
+    "name": "王明",
+    "age": 58,
+    "gender": "男",
+    "admission_date": "2026-03-01",
+    "discharge_date": "",
+    "diagnosis": [
+      "冠心病",
+      "高血压"
+    ],
+    "chief_complaint": "胸闷伴活动后气短3天",
+    "symptoms": [
+      "胸闷",
+      "气短",
+      "乏力"
+    ],
+    "vital_signs": {
+      "blood_pressure": "148/92 mmHg",
+      "heart_rate": "88 bpm",
+      "temperature": "36.6 C"
+    },
+    "lab_results": {
+      "troponin": "0.18 ng/mL",
+      "BNP": "380 pg/mL"
+    },
+    "imaging_results": {},
+    "treatment": "抗血小板、他汀、控制血压及对症治疗",
+    "clinical_course": "入院后完善心电图及心肌酶检查，病情趋于稳定。",
+    "discharge_plan": "继续规律服药，1周后心内科复诊。",
+    "data_source": "hospital"
+  },
+  {
+    "patient_id": "H002",
+    "name": "赵静",
+    "age": 44,
+    "gender": "女",
+    "admission_date": "2026-03-05",
+    "discharge_date": "",
+    "diagnosis": [
+      "2型糖尿病"
+    ],
+    "chief_complaint": "口渴多尿2周",
+    "symptoms": [
+      "口渴",
+      "多尿",
+      "体重下降"
+    ],
+    "vital_signs": {
+      "blood_pressure": "132/84 mmHg",
+      "heart_rate": "80 bpm",
+      "temperature": "36.5 C"
+    },
+    "lab_results": {
+      "fasting_glucose": "9.2 mmol/L",
+      "HbA1c": "8.4%"
+    },
+    "imaging_results": {},
+    "treatment": "饮食管理联合口服降糖药，动态监测血糖。",
+    "clinical_course": "住院期间血糖逐步下降，未出现低血糖事件。",
+    "discharge_plan": "按医嘱用药，监测空腹血糖并门诊随访。",
+    "data_source": "hospital"
+  }
+]

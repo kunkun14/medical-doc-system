@@ -1,0 +1,219 @@
+项目名称：基于多智能体的医疗文书辅助生成系统
+
+一、项目简介
+本项目是一个面向毕业设计场景的医疗文书辅助生成系统原型，核心目标是提升文书撰写效率、规范性与可解释性。系统围绕“数据预处理与融合 -> 多智能体协同生成 -> 质量审核 -> 诊断依据量化分析 -> 在线编辑确认 -> 文档归档”构建完整闭环，并提供可交互前端（Streamlit）与后端接口（FastAPI）。
+
+与常见单模型直接生成方案相比，本项目重点引入多智能体分工与证据级可追溯机制，强调“AI 辅助，人工终审”。
+
+二、当前版本核心亮点（本次更新）
+1. 多智能体链路升级为四阶段协同：
+- 临床提取（ClinicalAgent）
+- 草稿生成（DraftAgent）
+- 质量审核（ReviewAgent）
+- 诊断依据分析（DiagnosisAnalysisAgent）
+
+2. 协同生成可观测性增强：
+- 前端新增实时进度条与步骤提示（如“正在分析可能的病情”“正在进行文书质量审核”等）
+- 输出 trace 执行轨迹（智能体、动作、时间戳）
+
+3. 诊断准确度分析强化：
+- 采用“多源证据加权 + 草稿依赖惩罚”量化评分
+- 支持字段级证据追溯（source_type / field / item_key / evidence_text / is_draft）
+- 输出分项指标：体征支持、检验支持、影像支持、客观支持分、草稿依赖率、最终分
+
+4. 协同生成数据源扩展：
+- 可从“医院患者库”选择病例
+- 也可从“预处理融合数据集”直接选择病例进行协同生成
+
+三、项目整体架构
+1. 数据层（data）
+- 负责病历样本读取、字段标准化、数据清洗、多源融合
+- 统一生成可用于协同生成的结构化患者上下文
+
+2. 智能体层（agents）
+- ClinicalAgent：临床信息抽取与缺失识别
+- DraftAgent：按模板章节结构生成草稿
+- ReviewAgent：规则审核与质量评分
+- DiagnosisAnalysisAgent：诊断证据分析与量化评分
+- Orchestrator：统一调度并输出执行轨迹、进度状态
+
+3. 模板层（templates）
+- 提供提示词模板库管理与权限分配
+- 支持模板增删改查、分类筛选、角色权限控制
+
+4. 应用层（ui）
+- FastAPI：对外提供 REST API
+- Streamlit：提供可交互系统原型页面
+
+四、代码结构与模块功能
+1. 根目录
+- main.py
+  作用：命令行启动入口（可启动前端或后端）
+
+- config.py
+  作用：集中管理环境变量（MODEL_TYPE、OPENAI_API_KEY、OPENAI_BASE_URL 等）
+
+- requirements.txt
+  作用：依赖清单
+
+- run_all.bat
+  作用：Windows 下一键启动前后端
+
+2. agents 目录（多智能体核心）
+- agents/base.py
+  作用：智能体抽象基类
+  功能：统一 execute 接口；封装 LLM 调用与 mock 回退逻辑
+
+- agents/clinical.py
+  作用：临床提取智能体
+  功能：抽取结构化临床信息；识别缺失字段；输出分析结果
+
+- agents/draft.py
+  作用：草稿生成智能体
+  功能：按模板章节生成结构化文书草稿；必要时进行语言润色
+
+- agents/review.py
+  作用：质量审核智能体
+  功能：章节完整性检查、占位词检查、日期检查；输出建议与质量分
+
+- agents/diagnosis_analysis.py
+  作用：诊断依据分析智能体
+  功能：
+  - 构建证据池（主诉、症状、生命体征、检验、影像、治疗、病情记录、草稿）
+  - 诊断关键词匹配（优先非草稿证据）
+  - 分桶加权评分（symptom/vital/lab/imaging）
+  - 计算客观支持分、草稿依赖率、最终一致性分
+  - 输出字段级 evidence_details 便于医生复核
+
+- agents/orchestrator.py
+  作用：多智能体编排器
+  功能：
+  - 串行调度 Clinical -> Draft -> Review -> DiagnosisAnalysis
+  - 支持 progress_callback 给前端推送实时进度
+  - 汇总阶段结果与 trace
+
+3. data 目录（数据处理）
+- data/utils.py
+  作用：DataProcessor 数据处理类
+  功能：
+  - 医院患者数据管理（增删改查、自动患者ID）
+  - 读取样本数据与 raw 外部数据
+  - 统一字段标准化与多源融合
+  - 保存确认归档文书
+
+- data/samples.json
+  作用：样本病例数据
+
+- data/hospital_patients.json
+  作用：医院患者库数据（系统运行中维护）
+
+4. templates 目录（模板库管理）
+- templates/default.yaml
+  内容：模板名称、分类、章节结构、提示词、角色权限
+
+- templates/manager.py
+  功能：模板 CRUD、分类过滤、角色权限检查与分配
+
+5. ui 目录（前后端）
+- ui/api.py（FastAPI）
+  核心接口：
+  - GET /samples
+  - GET /dataset/fused
+  - GET /patients/hospital（及 CRUD 接口）
+  - POST /generate
+  - POST /review
+  - POST /confirm
+  - /templates 相关接口
+
+- ui/app.py（Streamlit）
+  页面模块：
+  - 医院患者管理
+  - 数据预处理与融合
+  - 多智能体协同生成
+  - 在线编辑与确认
+  - 模板库管理
+  页面能力：
+  - 医疗主题 UI
+  - 协同进度条与步骤提示
+  - 执行链路、证据来源、量化评分可视化
+  - 人工编辑后确认归档
+
+五、核心业务流程
+1. 数据准备：
+- 录入医院患者，或导入样本/外部数据并执行预处理融合
+
+2. 发起协同生成：
+- 选择数据来源（医院患者库 / 融合数据集）
+- 选择角色与模板
+
+3. Orchestrator 调度执行：
+- ClinicalAgent 提取临床信息
+- DraftAgent 生成草稿
+- ReviewAgent 审核质量
+- DiagnosisAnalysisAgent 进行诊断依据量化分析
+
+4. 前端展示结果：
+- 草稿文本
+- 质量分与建议
+- 诊断证据明细与字段路径
+- 风险提示与改进建议
+
+5. 人工确认：
+- 在线编辑文书
+- 二次复核
+- 确认保存归档
+
+六、关键方法：病情准确度量化分析
+1. 证据来源分桶：
+- symptom（主诉/症状）
+- vital（生命体征）
+- lab（检验）
+- imaging（影像）
+- draft（草稿文本）
+
+2. 评分思路：
+- 先计算分桶支持度
+- 按权重计算加权支持分
+- 计算客观支持分（vital+lab+imaging）
+- 计算草稿依赖率并施加惩罚
+- 得到 final_score（0~1）并映射置信等级与风险等级
+
+3. 防“自我引用”策略：
+- 优先匹配非草稿证据
+- 若仅草稿命中则强制降级，避免虚高评分
+
+七、技术栈
+- Python 3.12
+- Streamlit
+- FastAPI + Uvicorn
+- Pydantic
+- PyYAML
+- OpenAI SDK（兼容 DashScope/OpenAI base_url）
+- Pandas / Requests
+
+八、运行方式
+1. 安装依赖
+pip install -r requirements.txt
+
+2. 推荐（Windows）一键启动
+run_all.bat
+
+3. 分开启动
+- 后端：python -m uvicorn ui.api:app --reload --host 0.0.0.0 --port 8000
+- 前端：python -m streamlit run ui/app.py
+
+九、项目定位与边界
+1. 当前定位
+- 毕设原型、教学演示与方法验证
+
+2. 非生产声明
+- 不可直接用于真实临床诊疗决策
+
+3. 生产化需补充
+- 更严格脱敏与权限审计
+- 更全面医学知识校验与规则库
+- 稳定性与高并发能力增强
+- 与 HIS/EMR 等院内系统对接
+
+十、总结
+本项目已经实现“多智能体协同 + 模板化治理 + 证据级可解释评分 + 人工确认闭环”的完整原型，覆盖了从数据处理到文书归档的关键流程。系统结构清晰、模块职责明确，具备较好的演示价值与后续工程扩展基础。

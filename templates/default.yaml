@@ -1,0 +1,57 @@
+meta:
+  version: 2
+templates:
+  discharge_summary:
+    name: 出院小结模板
+    category: discharge
+    description: 用于住院患者出院文书生成
+    sections:
+      - 患者基本信息
+      - 入院诊断
+      - 主诉及现病史
+      - 查体及辅助检查
+      - 诊疗过程
+      - 出院诊断
+      - 出院用药
+      - 出院指导
+    prompt: |
+      你是资深临床医生，请基于患者病历生成结构规范、表达准确的出院小结。
+      要求使用客观语气，不要编造缺失信息。
+    allowed_roles:
+      doctor: [read, use, edit]
+      nurse: [read, use]
+      admin: [read, use, edit, delete]
+
+  clinical_note:
+    name: 病程记录模板
+    category: inpatient
+    description: 用于日常病程记录
+    sections:
+      - 日期时间
+      - 患者体征
+      - 临床表现
+      - 医学影像结果
+      - 诊疗意见
+    prompt: |
+      你是临床记录助手，请按照病程记录规范输出内容，重点体现病情变化与处理措施。
+    allowed_roles:
+      doctor: [read, use, edit]
+      nurse: [read, use]
+      admin: [read, use, edit, delete]
+
+  admission_record:
+    name: 入院记录模板
+    category: admission
+    description: 用于新入院患者记录
+    sections:
+      - 主诉
+      - 现病史
+      - 既往史
+      - 体格检查
+      - 初步诊断
+    prompt: |
+      你是门急诊入院文书助手，请按医院规范生成入院记录，保证逻辑清晰、信息完整。
+    allowed_roles:
+      doctor: [read, use, edit]
+      nurse: [read, use]
+      admin: [read, use, edit, delete]

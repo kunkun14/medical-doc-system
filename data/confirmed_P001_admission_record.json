@@ -1,0 +1,7 @@
+{
+  "patient_id": "P001",
+  "template_id": "admission_record",
+  "role": "doctor",
+  "confirmed_at": "2026-03-17 17:31:49",
+  "final_text": "【主诉】\n多饮、多尿1月\n\n【现病史】\n患者入院后进行血糖监测和药物调整，病情稳定。\n\n【既往史】\n待补充\n\n【体格检查】\nblood_pressure:150/90 mmHg；heart_rate:78 bpm；temperature:36.5°C；respiratory_rate:18 bpm\n\n【初步诊断】\n2型糖尿病、高血压"
+}
